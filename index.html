@@ -1,0 +1,1668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODER — Premium Code & Component Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #0f0f1a;
+  --bg3: #141428;
+  --panel: #111122;
+  --border: #1e1e3a;
+  --border2: #2a2a50;
+  --blue: #0066ff;
+  --blue2: #003dd4;
+  --blue3: #00aaff;
+  --cyan: #00e5ff;
+  --violet: #7c3aed;
+  --violet2: #a855f7;
+  --pink: #ec4899;
+  --green: #00d084;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --text: #e8e8ff;
+  --text2: #9090bb;
+  --text3: #5555aa;
+  --font-head: 'Orbitron', monospace;
+  --font-mono: 'Space Mono', monospace;
+  --font-body: 'Inter', sans-serif;
+  --sidebar: 260px;
+  --radius: 8px;
+  --radius2: 14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  display:flex;
+  flex-direction:column;
+}
+
+/* ── LOGO SVG ── */
+.logo-svg-wrap{display:flex;align-items:center;gap:10px;}
+
+/* ── TOPBAR ── */
+#topbar{
+  display:flex;align-items:center;
+  padding:0 20px;height:58px;
+  background:rgba(10,10,20,.97);
+  border-bottom:1px solid var(--border2);
+  gap:14px;flex-shrink:0;z-index:100;
+  backdrop-filter:blur(12px);
+}
+.logo{
+  font-family:var(--font-head);
+  font-size:22px;font-weight:900;
+  background:linear-gradient(135deg,var(--blue3),var(--cyan),var(--violet2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:3px;white-space:nowrap;
+}
+.search-bar{
+  flex:1;max-width:520px;
+  display:flex;align-items:center;gap:0;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:30px;overflow:hidden;
+}
+.search-bar input{
+  flex:1;background:none;border:none;
+  color:var(--text);font-family:var(--font-body);
+  font-size:14px;padding:0 16px;height:38px;
+  outline:none;
+}
+.search-bar input::placeholder{color:var(--text3);}
+.search-bar button{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  border:none;color:#fff;
+  padding:0 18px;height:38px;cursor:pointer;
+  font-size:13px;font-weight:600;
+  transition:opacity .2s;
+}
+.search-bar button:hover{opacity:.85;}
+.topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.lang-select{
+  background:var(--bg3);border:1px solid var(--border2);
+  color:var(--text);font-family:var(--font-body);
+  font-size:13px;padding:6px 10px;border-radius:6px;cursor:pointer;
+}
+.btn-ai{
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;color:#fff;padding:8px 16px;
+  border-radius:20px;font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:transform .15s;
+}
+.btn-ai:hover{transform:scale(1.04);}
+.btn-upgrade{
+  background:linear-gradient(135deg,var(--amber),var(--pink));
+  border:none;color:#fff;padding:8px 16px;
+  border-radius:20px;font-size:13px;font-weight:600;
+  cursor:pointer;white-space:nowrap;
+}
+.btn-admin{
+  background:var(--bg3);border:1px solid var(--border2);
+  color:var(--text2);padding:7px 14px;
+  border-radius:6px;font-size:13px;cursor:pointer;
+}
+
+/* ── LAYOUT ── */
+#layout{display:flex;flex:1;overflow:hidden;}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  width:var(--sidebar);flex-shrink:0;
+  background:var(--panel);
+  border-right:1px solid var(--border);
+  overflow-y:auto;overflow-x:hidden;
+  transition:width .3s;
+}
+#sidebar::-webkit-scrollbar{width:4px;}
+#sidebar::-webkit-scrollbar-track{background:transparent;}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.sidebar-section{padding:8px 0;}
+.sidebar-title{
+  font-size:10px;font-weight:600;
+  color:var(--text3);letter-spacing:2px;
+  padding:10px 16px 4px;text-transform:uppercase;
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 16px;cursor:pointer;
+  font-size:13px;color:var(--text2);
+  border-left:3px solid transparent;
+  transition:all .18s;white-space:nowrap;overflow:hidden;
+}
+.sidebar-item:hover{
+  color:var(--text);background:rgba(0,100,255,.08);
+  border-left-color:var(--blue);
+}
+.sidebar-item.active{
+  color:var(--blue3);background:rgba(0,170,255,.1);
+  border-left-color:var(--blue3);
+}
+.sidebar-item .icon{font-size:15px;flex-shrink:0;}
+.sidebar-badge{
+  margin-left:auto;font-size:10px;
+  background:var(--blue);color:#fff;
+  padding:2px 6px;border-radius:10px;
+  flex-shrink:0;
+}
+.sidebar-divider{height:1px;background:var(--border);margin:4px 12px;}
+
+/* ── MAIN CONTENT ── */
+#main{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--bg);}
+#main::-webkit-scrollbar{width:6px;}
+#main::-webkit-scrollbar-track{background:transparent;}
+#main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+
+/* ── PAGES ── */
+.page{display:none;padding:0;}
+.page.active{display:block;}
+
+/* ── HOME ── */
+.hero{
+  padding:60px 40px 40px;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,100,255,.15) 0%,transparent 70%),
+             radial-gradient(ellipse 50% 40% at 80% 30%,rgba(124,58,237,.12) 0%,transparent 60%),
+             var(--bg);
+  text-align:center;border-bottom:1px solid var(--border);
+}
+.hero h1{
+  font-family:var(--font-head);
+  font-size:clamp(28px,5vw,52px);font-weight:900;
+  background:linear-gradient(135deg,#fff,var(--blue3),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  line-height:1.1;margin-bottom:16px;letter-spacing:2px;
+}
+.hero p{font-size:17px;color:var(--text2);max-width:600px;margin:0 auto 30px;}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-bottom:30px;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat .num{
+  font-family:var(--font-head);font-size:28px;font-weight:700;
+  background:linear-gradient(135deg,var(--cyan),var(--violet2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-stat .lbl{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* component search box */
+.comp-search{
+  max-width:700px;margin:0 auto;
+  background:var(--bg3);border:2px solid var(--border2);
+  border-radius:16px;padding:20px;
+}
+.comp-search h3{font-size:15px;color:var(--text2);margin-bottom:12px;font-weight:500;}
+.comp-search-row{display:flex;gap:10px;}
+.comp-search-row input{
+  flex:1;background:var(--bg);border:1px solid var(--border2);
+  color:var(--text);padding:12px 16px;border-radius:8px;
+  font-family:var(--font-body);font-size:15px;outline:none;
+  transition:border-color .2s;
+}
+.comp-search-row input:focus{border-color:var(--blue);}
+.comp-search-row button{
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  border:none;color:#fff;padding:12px 24px;
+  border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;
+  transition:opacity .2s;white-space:nowrap;
+}
+.comp-search-row button:hover{opacity:.85;}
+.comp-quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.comp-quick span{
+  background:rgba(0,100,255,.12);color:var(--blue3);
+  padding:5px 12px;border-radius:20px;font-size:12px;
+  cursor:pointer;border:1px solid rgba(0,100,255,.25);
+  transition:all .15s;
+}
+.comp-quick span:hover{background:rgba(0,100,255,.25);}
+
+/* ── GRID ── */
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 32px 14px;
+}
+.section-title h2{
+  font-family:var(--font-head);font-size:17px;font-weight:700;
+  color:var(--text);letter-spacing:1px;
+}
+.section-title a{font-size:13px;color:var(--blue3);cursor:pointer;text-decoration:none;}
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+  gap:18px;padding:0 32px 32px;
+}
+.comp-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius2);overflow:hidden;
+  cursor:pointer;transition:all .2s;position:relative;
+}
+.comp-card:hover{
+  border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(0,100,255,.2);
+}
+.comp-card-thumb{
+  height:160px;
+  background:linear-gradient(135deg,var(--bg3),var(--bg2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:42px;border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.comp-card-thumb::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4));
+}
+.comp-card-thumb .preview-html{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--text2);pointer-events:none;
+}
+.comp-card-info{padding:14px;}
+.comp-card-info h4{font-size:14px;font-weight:600;margin-bottom:4px;color:var(--text);}
+.comp-card-info p{font-size:12px;color:var(--text3);}
+.comp-card-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 14px;border-top:1px solid var(--border);
+}
+.comp-badge{
+  font-size:10px;padding:3px 8px;border-radius:10px;font-weight:600;
+}
+.badge-html{background:rgba(239,68,68,.15);color:#ef4444;}
+.badge-react{background:rgba(0,229,255,.1);color:var(--cyan);}
+.badge-css{background:rgba(124,58,237,.15);color:var(--violet2);}
+.badge-js{background:rgba(245,158,11,.15);color:var(--amber);}
+.comp-card-count{font-size:11px;color:var(--text3);}
+.btn-view{
+  font-size:11px;color:var(--blue3);background:none;
+  border:1px solid var(--blue);padding:4px 10px;
+  border-radius:6px;cursor:pointer;transition:all .15s;
+}
+.btn-view:hover{background:var(--blue);color:#fff;}
+
+/* ── COMPONENT DETAIL MODAL ── */
+#modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(6px);
+  z-index:1000;align-items:center;justify-content:center;
+  padding:20px;
+}
+#modal-overlay.open{display:flex;}
+#modal{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:18px;width:100%;max-width:900px;
+  max-height:90vh;overflow:hidden;display:flex;flex-direction:column;
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 24px;border-bottom:1px solid var(--border);
+}
+.modal-head h3{font-family:var(--font-head);font-size:16px;font-weight:700;}
+.modal-close{
+  background:none;border:none;color:var(--text2);
+  font-size:22px;cursor:pointer;padding:4px;line-height:1;
+}
+.modal-tabs{
+  display:flex;gap:0;border-bottom:1px solid var(--border);
+  padding:0 24px;
+}
+.modal-tab{
+  padding:12px 20px;font-size:13px;cursor:pointer;
+  color:var(--text2);border-bottom:2px solid transparent;
+  transition:all .2s;
+}
+.modal-tab.active{color:var(--blue3);border-bottom-color:var(--blue3);}
+.modal-body{flex:1;overflow-y:auto;padding:20px 24px;}
+.code-block{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:16px;position:relative;
+  font-family:var(--font-mono);font-size:12px;line-height:1.7;
+  color:#cdd6f4;overflow-x:auto;white-space:pre;
+}
+.copy-btn{
+  position:absolute;top:10px;right:10px;
+  background:var(--blue);border:none;color:#fff;
+  padding:5px 12px;border-radius:6px;font-size:11px;
+  cursor:pointer;transition:opacity .2s;
+}
+.copy-btn:hover{opacity:.8;}
+.variant-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px;
+}
+.variant-card{
+  background:var(--bg3);border:2px solid var(--border);
+  border-radius:10px;padding:14px;cursor:pointer;
+  transition:all .2s;text-align:center;
+}
+.variant-card:hover,.variant-card.sel{
+  border-color:var(--blue);background:rgba(0,100,255,.1);
+}
+.variant-card .vname{font-size:12px;color:var(--text2);margin-top:8px;}
+
+/* ── AI PAGE ── */
+.ai-page{padding:32px 40px;max-width:900px;margin:0 auto;}
+.ai-page h2{
+  font-family:var(--font-head);font-size:26px;font-weight:700;
+  background:linear-gradient(135deg,var(--violet2),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:8px;
+}
+.ai-page .sub{font-size:15px;color:var(--text2);margin-bottom:28px;}
+.ai-chat{
+  background:var(--panel);border:1px solid var(--border2);
+  border-radius:16px;overflow:hidden;
+}
+.ai-messages{
+  height:420px;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:16px;
+}
+.ai-messages::-webkit-scrollbar{width:4px;}
+.ai-messages::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px;}
+.ai-msg{display:flex;gap:12px;align-items:flex-start;}
+.ai-msg.user{flex-direction:row-reverse;}
+.ai-avatar{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;
+}
+.ai-avatar.bot{background:linear-gradient(135deg,var(--violet),var(--blue));}
+.ai-avatar.usr{background:linear-gradient(135deg,var(--cyan),var(--green));}
+.ai-bubble{
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:14px;padding:12px 16px;
+  font-size:14px;line-height:1.6;max-width:80%;
+}
+.ai-msg.user .ai-bubble{
+  background:rgba(0,100,255,.15);border-color:rgba(0,100,255,.3);
+}
+.ai-input-bar{
+  display:flex;gap:10px;padding:16px;
+  border-top:1px solid var(--border);
+}
+.ai-input-bar input{
+  flex:1;background:var(--bg);border:1px solid var(--border2);
+  color:var(--text);padding:12px 16px;border-radius:10px;
+  font-family:var(--font-body);font-size:14px;outline:none;
+}
+.ai-input-bar input:focus{border-color:var(--violet);}
+.ai-send{
+  background:linear-gradient(135deg,var(--violet),var(--blue));
+  border:none;color:#fff;padding:12px 20px;
+  border-radius:10px;cursor:pointer;font-size:14px;font-weight:600;
+  transition:opacity .2s;
+}
+.ai-send:hover{opacity:.85;}
+.ai-opts{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px;}
+.ai-opt{
+  background:rgba(124,58,237,.15);color:var(--violet2);
+  padding:6px 14px;border-radius:20px;font-size:12px;
+  cursor:pointer;border:1px solid rgba(124,58,237,.3);
+  transition:all .2s;
+}
+.ai-opt:hover{background:rgba(124,58,237,.3);}
+.ai-limit-bar{
+  padding:12px 16px;background:rgba(245,158,11,.08);
+  border-top:1px solid rgba(245,158,11,.2);
+  display:flex;align-items:center;gap:12px;
+}
+.ai-limit-bar span{font-size:12px;color:var(--amber);}
+.ai-limit-bar button{
+  margin-left:auto;background:linear-gradient(135deg,var(--amber),var(--pink));
+  border:none;color:#fff;padding:6px 14px;border-radius:8px;
+  font-size:12px;cursor:pointer;font-weight:600;
+}
+
+/* ── PRICING PAGE ── */
+.pricing-page{padding:48px 40px;max-width:1000px;margin:0 auto;}
+.pricing-page h2{
+  font-family:var(--font-head);font-size:30px;font-weight:900;
+  text-align:center;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--amber),var(--pink),var(--violet2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.pricing-page .sub{text-align:center;color:var(--text2);margin-bottom:40px;font-size:16px;}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.plan-card{
+  background:var(--panel);border:2px solid var(--border);
+  border-radius:20px;padding:30px;text-align:center;
+  transition:all .3s;position:relative;overflow:hidden;
+}
+.plan-card.popular{
+  border-color:var(--violet2);
+  box-shadow:0 0 40px rgba(168,85,247,.2);
+}
+.plan-card.popular::before{
+  content:'MOST POPULAR';position:absolute;top:14px;right:-28px;
+  background:var(--violet2);color:#fff;font-size:10px;font-weight:700;
+  padding:4px 40px;transform:rotate(30deg);letter-spacing:1px;
+}
+.plan-name{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--text2);letter-spacing:2px;}
+.plan-price{font-family:var(--font-head);font-size:40px;font-weight:900;margin:16px 0 6px;}
+.plan-price.monthly{color:var(--blue3);}
+.plan-price.quarterly{color:var(--violet2);}
+.plan-price.yearly{color:var(--green);}
+.plan-period{font-size:13px;color:var(--text3);margin-bottom:24px;}
+.plan-features{text-align:left;margin-bottom:24px;}
+.plan-feature{
+  display:flex;align-items:center;gap:10px;
+  font-size:13px;color:var(--text2);padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+.plan-feature .check{color:var(--green);}
+.plan-btn{
+  width:100%;padding:14px;border-radius:12px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  border:none;transition:all .2s;
+  font-family:var(--font-head);letter-spacing:1px;
+}
+.plan-btn.blue{background:linear-gradient(135deg,var(--blue),var(--blue3));color:#fff;}
+.plan-btn.violet{background:linear-gradient(135deg,var(--violet),var(--violet2));color:#fff;}
+.plan-btn.green{background:linear-gradient(135deg,var(--green),var(--cyan));color:#0a0a0f;}
+.plan-btn:hover{transform:scale(1.03);opacity:.9;}
+.payment-info{
+  margin-top:40px;background:var(--panel);border:1px solid var(--border2);
+  border-radius:16px;padding:28px;
+}
+.payment-info h3{font-family:var(--font-head);font-size:16px;margin-bottom:16px;color:var(--amber);}
+.card-display{
+  background:linear-gradient(135deg,#1a1a3e,#0d0d2b);
+  border:2px solid var(--border2);border-radius:14px;
+  padding:24px;font-family:var(--font-mono);
+  max-width:360px;
+}
+.card-number{font-size:20px;letter-spacing:3px;color:var(--cyan);margin:8px 0;}
+.card-bank{font-size:13px;color:var(--text3);margin-bottom:16px;}
+.card-name{font-size:12px;color:var(--text2);}
+.pay-steps{margin-top:16px;}
+.pay-step{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:13px;color:var(--text2);padding:8px 0;
+}
+.pay-step .num{
+  background:var(--blue);color:#fff;width:22px;height:22px;
+  border-radius:50%;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.verify-btn{
+  margin-top:20px;background:linear-gradient(135deg,var(--green),var(--cyan));
+  border:none;color:#0a0a0f;padding:14px 28px;
+  border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;
+  width:100%;transition:opacity .2s;
+}
+.verify-btn:hover{opacity:.85;}
+.verify-result{
+  margin-top:14px;padding:14px;border-radius:10px;
+  font-size:14px;font-weight:600;display:none;text-align:center;
+}
+.verify-result.ok{background:rgba(0,208,132,.15);color:var(--green);border:1px solid rgba(0,208,132,.3);}
+.verify-result.fail{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3);}
+
+/* ── TEMPLATES PAGE ── */
+.templates-page{padding:24px 32px;}
+.templates-page h2{
+  font-family:var(--font-head);font-size:20px;margin-bottom:20px;
+  color:var(--text);
+}
+.template-cats{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:14px;margin-bottom:32px;
+}
+.tcat-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;padding:18px;cursor:pointer;
+  display:flex;align-items:center;gap:12px;
+  transition:all .2s;
+}
+.tcat-card:hover{border-color:var(--blue);transform:translateY(-2px);}
+.tcat-icon{font-size:28px;}
+.tcat-info h4{font-size:14px;font-weight:600;color:var(--text);}
+.tcat-info p{font-size:11px;color:var(--text3);}
+
+/* ── ADMIN PAGE ── */
+.admin-page{padding:24px 32px;}
+.admin-page h2{font-family:var(--font-head);font-size:20px;margin-bottom:24px;}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:28px;}
+.admin-stat-card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:12px;padding:18px;
+}
+.admin-stat-card .label{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
+.admin-stat-card .value{
+  font-family:var(--font-head);font-size:26px;font-weight:700;
+  margin-top:6px;
+}
+.admin-stat-card .trend{font-size:12px;margin-top:4px;}
+.trend-up{color:var(--green);}
+.trend-down{color:var(--red);}
+.admin-section{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:20px;overflow:hidden;
+}
+.admin-section-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--border);
+}
+.admin-section-head h3{font-size:15px;font-weight:600;}
+.admin-table{width:100%;border-collapse:collapse;}
+.admin-table th{
+  font-size:11px;color:var(--text3);text-transform:uppercase;
+  letter-spacing:1px;padding:12px 20px;text-align:left;
+  border-bottom:1px solid var(--border);background:rgba(0,0,0,.2);
+}
+.admin-table td{padding:12px 20px;font-size:13px;border-bottom:1px solid var(--border);}
+.admin-table tr:last-child td{border-bottom:none;}
+.admin-table tr:hover td{background:rgba(0,100,255,.05);}
+.status-pill{
+  font-size:10px;padding:3px 9px;border-radius:10px;font-weight:600;
+}
+.status-active{background:rgba(0,208,132,.15);color:var(--green);}
+.status-pending{background:rgba(245,158,11,.15);color:var(--amber);}
+.status-expired{background:rgba(239,68,68,.1);color:var(--red);}
+
+/* ── ABOUT PAGE ── */
+.about-page{padding:48px 40px;max-width:800px;margin:0 auto;}
+.about-page h2{font-family:var(--font-head);font-size:28px;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--blue3),var(--violet2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.about-avatar{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),var(--violet));
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;margin:24px 0;
+  border:3px solid var(--border2);
+}
+.about-info{font-size:15px;color:var(--text2);line-height:1.8;}
+.social-links{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap;}
+.social-link{
+  background:var(--panel);border:1px solid var(--border2);
+  padding:10px 18px;border-radius:10px;font-size:13px;
+  color:var(--blue3);cursor:pointer;transition:all .2s;
+}
+.social-link:hover{border-color:var(--blue);background:rgba(0,100,255,.1);}
+
+/* ── PROGRESS ── */
+.proj-counter{
+  background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.2);
+  border-radius:10px;padding:12px 16px;margin-top:10px;
+  display:flex;align-items:center;gap:12px;
+}
+.proj-counter span{font-size:13px;color:var(--amber);}
+.proj-bar{flex:1;height:6px;background:var(--border);border-radius:3px;}
+.proj-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--pink));transition:width .5s;}
+
+/* ── NOTIFICATION ── */
+#notification{
+  position:fixed;top:70px;right:20px;z-index:2000;
+  background:var(--bg3);border:1px solid var(--border2);
+  border-radius:12px;padding:14px 20px;
+  font-size:14px;color:var(--text);
+  transform:translateX(120%);transition:transform .3s;
+  max-width:320px;box-shadow:0 8px 30px rgba(0,0,0,.4);
+}
+#notification.show{transform:translateX(0);}
+
+/* ── MOBILE ── */
+#mobile-toggle{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;}
+#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;}
+
+@media(max-width:768px){
+  :root{--sidebar:0px;}
+  #sidebar{
+    position:fixed;left:0;top:58px;bottom:0;
+    width:260px!important;z-index:60;
+    transform:translateX(-100%);transition:transform .3s;
+  }
+  #sidebar.open{transform:translateX(0);}
+  #sidebar-overlay.open{display:block;}
+  #mobile-toggle{display:block;}
+  .hero{padding:30px 20px;}
+  .card-grid{padding:0 16px 20px;grid-template-columns:1fr;}
+  .section-title{padding:20px 16px 10px;}
+  .ai-page,.pricing-page,.about-page,.templates-page,.admin-page{padding:20px;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+}
+
+/* ── TABS ANIMATION ── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.page.active{animation:fadeIn .25s ease;}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <button id="mobile-toggle" onclick="toggleSidebar()">☰</button>
+  <div class="logo-svg-wrap">
+    <!-- Inline SVG Logo -->
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="8" fill="url(#lg1)"/>
+      <text x="18" y="25" text-anchor="middle" font-family="monospace" font-size="18" font-weight="900" fill="#fff">&lt;/&gt;</text>
+      <defs>
+        <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0066ff"/>
+          <stop offset="50%" stop-color="#7c3aed"/>
+          <stop offset="100%" stop-color="#00e5ff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="logo">CODER</div>
+  </div>
+  <div class="search-bar">
+    <input id="global-search" type="text" placeholder="Search 10,000+ components, templates, snippets…">
+    <button onclick="doSearch()">Search</button>
+  </div>
+  <div class="topbar-right">
+    <select class="lang-select" id="lang-sel" onchange="changeLang(this.value)">
+      <option value="en">🇺🇸 English</option>
+      <option value="uz">🇺🇿 O'zbekcha</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="ar">🇸🇦 العربية</option>
+    </select>
+    <button class="btn-ai" onclick="showPage('ai')" id="btn-ai-top">🤖 AI Coder</button>
+    <button class="btn-upgrade" onclick="showPage('pricing')">⚡ Upgrade</button>
+    <button class="btn-admin" onclick="showPage('admin')">Admin</button>
+  </div>
+</div>
+
+<div id="layout">
+  <!-- SIDEBAR -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <nav id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title" id="s-explore">EXPLORE</div>
+      <div class="sidebar-item active" onclick="showPage('home')"><span class="icon">🏠</span><span id="s-home">Home</span></div>
+      <div class="sidebar-item" onclick="showPage('components')"><span class="icon">🧩</span><span id="s-comp">Components</span><span class="sidebar-badge">10K+</span></div>
+      <div class="sidebar-item" onclick="showPage('templates')"><span class="icon">🎨</span><span id="s-tpl">Templates</span><span class="sidebar-badge">100+</span></div>
+      <div class="sidebar-item" onclick="showPage('ai')"><span class="icon">🤖</span><span id="s-ai">AI Coder</span></div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-title" id="s-comp-cats">COMPONENTS</div>
+      <div class="sidebar-item" onclick="filterComp('navbar')"><span class="icon">📌</span>Navbar <span class="sidebar-badge">300+</span></div>
+      <div class="sidebar-item" onclick="filterComp('hero')"><span class="icon">🦸</span>Hero Sections <span class="sidebar-badge">280+</span></div>
+      <div class="sidebar-item" onclick="filterComp('button')"><span class="icon">🔘</span>Buttons <span class="sidebar-badge">450+</span></div>
+      <div class="sidebar-item" onclick="filterComp('card')"><span class="icon">🃏</span>Cards <span class="sidebar-badge">380+</span></div>
+      <div class="sidebar-item" onclick="filterComp('form')"><span class="icon">📝</span>Forms <span class="sidebar-badge">200+</span></div>
+      <div class="sidebar-item" onclick="filterComp('modal')"><span class="icon">💬</span>Modals <span class="sidebar-badge">150+</span></div>
+      <div class="sidebar-item" onclick="filterComp('table')"><span class="icon">📊</span>Tables <span class="sidebar-badge">120+</span></div>
+      <div class="sidebar-item" onclick="filterComp('footer')"><span class="icon">🔻</span>Footers <span class="sidebar-badge">180+</span></div>
+      <div class="sidebar-item" onclick="filterComp('sidebar')"><span class="icon">📋</span>Sidebars <span class="sidebar-badge">95+</span></div>
+      <div class="sidebar-item" onclick="filterComp('animation')"><span class="icon">✨</span>Animations <span class="sidebar-badge">600+</span></div>
+      <div class="sidebar-item" onclick="filterComp('chart')"><span class="icon">📈</span>Charts <span class="sidebar-badge">200+</span></div>
+      <div class="sidebar-item" onclick="filterComp('slider')"><span class="icon">🎠</span>Sliders <span class="sidebar-badge">140+</span></div>
+      <div class="sidebar-item" onclick="filterComp('pricing')"><span class="icon">💰</span>Pricing <span class="sidebar-badge">90+</span></div>
+      <div class="sidebar-item" onclick="filterComp('testimonial')"><span class="icon">💬</span>Testimonials <span class="sidebar-badge">110+</span></div>
+      <div class="sidebar-item" onclick="filterComp('gallery')"><span class="icon">🖼️</span>Gallery <span class="sidebar-badge">80+</span></div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-title" id="s-code">CODE</div>
+      <div class="sidebar-item" onclick="filterComp('html')"><span class="icon">🌐</span>HTML/CSS</div>
+      <div class="sidebar-item" onclick="filterComp('react')"><span class="icon">⚛️</span>React</div>
+      <div class="sidebar-item" onclick="filterComp('js')"><span class="icon">🟨</span>JavaScript</div>
+      <div class="sidebar-item" onclick="filterComp('backend')"><span class="icon">⚙️</span>Backend / Node</div>
+      <div class="sidebar-item" onclick="filterComp('fullstack')"><span class="icon">🔗</span>Full Stack</div>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-title" id="s-account">ACCOUNT</div>
+      <div class="sidebar-item" onclick="showPage('pricing')"><span class="icon">⚡</span><span id="s-upgrade">Upgrade Pro</span></div>
+      <div class="sidebar-item" onclick="showPage('admin')"><span class="icon">🔧</span>Admin Panel</div>
+      <div class="sidebar-item" onclick="showPage('about')"><span class="icon">👤</span><span id="s-about">About Creator</span></div>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main id="main">
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="hero">
+        <h1 id="hero-title">THE ULTIMATE CODE PLATFORM</h1>
+        <p id="hero-sub">10,000+ premium components. AI-powered code generation. Build anything, faster.</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="num">10,000+</div><div class="lbl" id="stat1">Components</div></div>
+          <div class="hero-stat"><div class="num">100+</div><div class="lbl" id="stat2">Templates</div></div>
+          <div class="hero-stat"><div class="num">4</div><div class="lbl" id="stat3">Languages</div></div>
+          <div class="hero-stat"><div class="num">50K+</div><div class="lbl" id="stat4">Developers</div></div>
+        </div>
+        <div class="comp-search">
+          <h3 id="search-label">🔍 Search any component — get 300+ variants instantly</h3>
+          <div class="comp-search-row">
+            <input id="comp-query" type="text" placeholder="e.g. navbar, hero, card, button, footer…">
+            <button onclick="searchComponent()">Find Components</button>
+          </div>
+          <div class="comp-quick">
+            <span onclick="quickSearch('navbar')">Navbar</span>
+            <span onclick="quickSearch('hero')">Hero</span>
+            <span onclick="quickSearch('card')">Card</span>
+            <span onclick="quickSearch('button')">Button</span>
+            <span onclick="quickSearch('footer')">Footer</span>
+            <span onclick="quickSearch('modal')">Modal</span>
+            <span onclick="quickSearch('form')">Form</span>
+            <span onclick="quickSearch('pricing')">Pricing</span>
+            <span onclick="quickSearch('dashboard')">Dashboard</span>
+            <span onclick="quickSearch('login')">Login</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h2 id="sec-featured">⭐ FEATURED COMPONENTS</h2>
+        <a onclick="showPage('components')">View all →</a>
+      </div>
+      <div class="card-grid" id="featured-grid"></div>
+
+      <div class="section-title">
+        <h2>🎨 POPULAR TEMPLATES</h2>
+        <a onclick="showPage('templates')">View all →</a>
+      </div>
+      <div class="card-grid" id="template-mini-grid"></div>
+    </div>
+
+    <!-- COMPONENTS -->
+    <div class="page" id="page-components">
+      <div class="section-title">
+        <h2 id="comp-page-title">🧩 ALL COMPONENTS</h2>
+      </div>
+      <div class="card-grid" id="all-comp-grid"></div>
+    </div>
+
+    <!-- TEMPLATES -->
+    <div class="page" id="page-templates">
+      <div class="templates-page">
+        <h2>🎨 Site Templates</h2>
+        <div class="template-cats" id="tcat-grid"></div>
+        <div class="card-grid" id="tpl-grid"></div>
+      </div>
+    </div>
+
+    <!-- AI PAGE -->
+    <div class="page" id="page-ai">
+      <div class="ai-page">
+        <h2>🤖 AI CODE GENERATOR</h2>
+        <p class="sub" id="ai-sub">Describe any website or component — I'll generate complete HTML, CSS, JavaScript, React & backend code.</p>
+        <div class="ai-chat">
+          <div class="ai-messages" id="ai-messages"></div>
+          <div class="ai-opts">
+            <span class="ai-opt" onclick="aiQuick('Build me a landing page for a SaaS app')">Landing Page</span>
+            <span class="ai-opt" onclick="aiQuick('Create a responsive portfolio')">Portfolio</span>
+            <span class="ai-opt" onclick="aiQuick('Generate a React dashboard')">Dashboard</span>
+            <span class="ai-opt" onclick="aiQuick('Build an e-commerce product page')">E-commerce</span>
+            <span class="ai-opt" onclick="aiQuick('Create a login & signup page')">Auth Page</span>
+            <span class="ai-opt" onclick="aiQuick('Build a restaurant website with menu')">Restaurant</span>
+          </div>
+          <div class="ai-input-bar">
+            <input id="ai-input" type="text" placeholder="Describe the website or component you need…" onkeydown="if(event.key==='Enter')sendAI()">
+            <button class="ai-send" onclick="sendAI()">Generate ▶</button>
+          </div>
+          <div class="ai-limit-bar" id="ai-limit-bar">
+            <span id="ai-limit-text">Free plan: <b id="proj-count">0</b>/10 projects used</span>
+            <div class="proj-bar"><div class="proj-bar-fill" id="proj-bar-fill" style="width:0%"></div></div>
+            <button onclick="showPage('pricing')">Upgrade ⚡</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRICING -->
+    <div class="page" id="page-pricing">
+      <div class="pricing-page">
+        <h2>⚡ UPGRADE YOUR PLAN</h2>
+        <p class="sub">Unlock unlimited AI generations, all components & premium support</p>
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div class="plan-name">MONTHLY</div>
+            <div class="plan-price monthly">$20</div>
+            <div class="plan-period">per month</div>
+            <div class="plan-features">
+              <div class="plan-feature"><span class="check">✓</span> Unlimited AI generations</div>
+              <div class="plan-feature"><span class="check">✓</span> All 10,000+ components</div>
+              <div class="plan-feature"><span class="check">✓</span> React & backend code</div>
+              <div class="plan-feature"><span class="check">✓</span> Priority support</div>
+              <div class="plan-feature"><span class="check">✓</span> Download source files</div>
+            </div>
+            <button class="plan-btn blue" onclick="payPlan('Monthly',$20)">Start Monthly</button>
+          </div>
+          <div class="plan-card popular">
+            <div class="plan-name">QUARTERLY</div>
+            <div class="plan-price quarterly">$100</div>
+            <div class="plan-period">per 3 months — Save 17%</div>
+            <div class="plan-features">
+              <div class="plan-feature"><span class="check">✓</span> Everything in Monthly</div>
+              <div class="plan-feature"><span class="check">✓</span> Team collaboration</div>
+              <div class="plan-feature"><span class="check">✓</span> Custom components</div>
+              <div class="plan-feature"><span class="check">✓</span> API access</div>
+              <div class="plan-feature"><span class="check">✓</span> White-label export</div>
+            </div>
+            <button class="plan-btn violet" onclick="payPlan('Quarterly',$100)">Start Quarterly</button>
+          </div>
+          <div class="plan-card">
+            <div class="plan-name">YEARLY</div>
+            <div class="plan-price yearly">$240</div>
+            <div class="plan-period">per year — Save 50%</div>
+            <div class="plan-features">
+              <div class="plan-feature"><span class="check">✓</span> Everything in Quarterly</div>
+              <div class="plan-feature"><span class="check">✓</span> Unlimited team seats</div>
+              <div class="plan-feature"><span class="check">✓</span> Early access features</div>
+              <div class="plan-feature"><span class="check">✓</span> 1-on-1 onboarding</div>
+              <div class="plan-feature"><span class="check">✓</span> Dedicated account manager</div>
+            </div>
+            <button class="plan-btn green" onclick="payPlan('Yearly',$240)">Start Yearly</button>
+          </div>
+        </div>
+
+        <div class="payment-info">
+          <h3>💳 Payment Instructions</h3>
+          <div class="card-display">
+            <div class="card-bank">HUMO Bank — Uzbekistan</div>
+            <div class="card-number">9860 0801 2629 6245</div>
+            <div class="card-name">CODER PLATFORM</div>
+          </div>
+          <div class="pay-steps">
+            <div class="pay-step"><span class="num">1</span>Choose your plan above and note the amount</div>
+            <div class="pay-step"><span class="num">2</span>Transfer the exact amount to the HUMO card above</div>
+            <div class="pay-step"><span class="num">3</span>Take a screenshot of your payment confirmation</div>
+            <div class="pay-step"><span class="num">4</span>Click "Verify Payment" below — we'll activate within 1 hour</div>
+          </div>
+          <p style="font-size:12px;color:var(--text3);margin-top:12px;">You may also use any Uzbek bank card (UzCard, Visa, MasterCard) via transfer.</p>
+          <button class="verify-btn" onclick="verifyPayment()">✅ I've Paid — Verify Payment</button>
+          <div class="verify-result" id="verify-result"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="page" id="page-admin">
+      <div class="admin-page">
+        <h2>🔧 ADMIN PANEL</h2>
+        <div class="admin-stats">
+          <div class="admin-stat-card"><div class="label">Total Users</div><div class="value" style="color:var(--blue3)">52,847</div><div class="trend trend-up">↑ +1,247 this week</div></div>
+          <div class="admin-stat-card"><div class="label">Active Subs</div><div class="value" style="color:var(--green)">3,291</div><div class="trend trend-up">↑ +89 today</div></div>
+          <div class="admin-stat-card"><div class="label">Monthly Revenue</div><div class="value" style="color:var(--amber)">$48K</div><div class="trend trend-up">↑ +12%</div></div>
+          <div class="admin-stat-card"><div class="label">AI Generations</div><div class="value" style="color:var(--violet2)">284K</div><div class="trend trend-up">↑ +5K today</div></div>
+          <div class="admin-stat-card"><div class="label">Components</div><div class="value" style="color:var(--cyan)">10,247</div><div class="trend trend-up">↑ +50 added</div></div>
+          <div class="admin-stat-card"><div class="label">Pending Payments</div><div class="value" style="color:var(--red)">17</div><div class="trend">Needs review</div></div>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-head"><h3>Recent Subscriptions</h3><button class="btn-view">View All</button></div>
+          <table class="admin-table">
+            <tr><th>User</th><th>Plan</th><th>Amount</th><th>Status</th><th>Date</th></tr>
+            <tr><td>Aziz Karimov</td><td>Yearly</td><td>$240</td><td><span class="status-pill status-active">Active</span></td><td>2026-03-30</td></tr>
+            <tr><td>Olga Ivanova</td><td>Monthly</td><td>$20</td><td><span class="status-pill status-active">Active</span></td><td>2026-03-29</td></tr>
+            <tr><td>Ahmad Hassan</td><td>Quarterly</td><td>$100</td><td><span class="status-pill status-pending">Pending</span></td><td>2026-03-29</td></tr>
+            <tr><td>Maria Santos</td><td>Monthly</td><td>$20</td><td><span class="status-pill status-active">Active</span></td><td>2026-03-28</td></tr>
+            <tr><td>Bekzod Yusupov</td><td>Yearly</td><td>$240</td><td><span class="status-pill status-expired">Expired</span></td><td>2026-02-01</td></tr>
+          </table>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-head"><h3>Payment Verifications</h3><button class="btn-view">Process All</button></div>
+          <table class="admin-table">
+            <tr><th>Card</th><th>Amount</th><th>Plan</th><th>Action</th></tr>
+            <tr><td>HUMO ****6245</td><td>$100</td><td>Quarterly</td><td><button class="btn-view" onclick="notify('✅ Payment approved!')">Approve</button></td></tr>
+            <tr><td>UzCard ****1122</td><td>$20</td><td>Monthly</td><td><button class="btn-view" onclick="notify('✅ Payment approved!')">Approve</button></td></tr>
+            <tr><td>Visa ****9834</td><td>$240</td><td>Yearly</td><td><button class="btn-view" onclick="notify('✅ Payment approved!')">Approve</button></td></tr>
+          </table>
+        </div>
+
+        <div class="admin-section">
+          <div class="admin-section-head"><h3>Component Management</h3><button class="btn-view" onclick="notify('Component editor opened!')">Add New</button></div>
+          <table class="admin-table">
+            <tr><th>Category</th><th>Count</th><th>Views</th><th>Action</th></tr>
+            <tr><td>Navbar</td><td>342</td><td>120K</td><td><button class="btn-view">Edit</button></td></tr>
+            <tr><td>Hero Sections</td><td>285</td><td>95K</td><td><button class="btn-view">Edit</button></td></tr>
+            <tr><td>Buttons</td><td>458</td><td>200K</td><td><button class="btn-view">Edit</button></td></tr>
+            <tr><td>Cards</td><td>390</td><td>140K</td><td><button class="btn-view">Edit</button></td></tr>
+            <tr><td>Animations</td><td>612</td><td>180K</td><td><button class="btn-view">Edit</button></td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="page" id="page-about">
+      <div class="about-page">
+        <h2>👤 ABOUT THE CREATOR</h2>
+        <div class="about-avatar">👨‍💻</div>
+        <div class="about-info">
+          <p><strong style="color:var(--text)">CODER Platform</strong> was built by a passionate full-stack developer dedicated to empowering developers around the world with premium tools, components, and AI-powered code generation.</p>
+          <br>
+          <p>The platform features over <strong style="color:var(--cyan)">10,000 components</strong>, an AI code generator capable of building entire websites from a single description, and support for <strong style="color:var(--violet2)">4 languages</strong>: English, O'zbekcha, Русский, and العربية.</p>
+          <br>
+          <p>Our mission is to make world-class development accessible to everyone — from beginners to senior engineers — across Central Asia and beyond.</p>
+          <br>
+          <p style="color:var(--text3)">📍 Based in Uzbekistan &nbsp;|&nbsp; 🌐 Available worldwide</p>
+          <br>
+          <p style="color:var(--text3)">💳 For subscriptions, transfers are accepted via <strong style="color:var(--amber)">HUMO 9860 0801 2629 6245</strong></p>
+        </div>
+        <div class="social-links">
+          <span class="social-link" onclick="notify('Telegram: @coder_platform')">💬 Telegram</span>
+          <span class="social-link" onclick="notify('Instagram: @coder.platform')">📸 Instagram</span>
+          <span class="social-link" onclick="notify('GitHub: github.com/coder-platform')">🐙 GitHub</span>
+          <span class="social-link" onclick="notify('Email: hello@coder.dev')">📧 Email</span>
+          <span class="social-link" onclick="notify('YouTube coming soon!')">📺 YouTube</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- COMPONENT MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Component Variants</h3>
+      <button class="modal-close" onclick="closeModal(null,true)">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <div class="modal-tab active" onclick="switchTab('variants',this)">Variants</div>
+      <div class="modal-tab" onclick="switchTab('html',this)">HTML</div>
+      <div class="modal-tab" onclick="switchTab('css',this)">CSS</div>
+      <div class="modal-tab" onclick="switchTab('js',this)">JavaScript</div>
+      <div class="modal-tab" onclick="switchTab('react',this)">React</div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div id="notification"></div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+const LANG = {
+  en:{
+    'hero-title':'THE ULTIMATE CODE PLATFORM',
+    'hero-sub':'10,000+ premium components. AI-powered code generation. Build anything, faster.',
+    'search-label':'🔍 Search any component — get 300+ variants instantly',
+    's-explore':'EXPLORE','s-home':'Home','s-comp':'Components',
+    's-tpl':'Templates','s-ai':'AI Coder','s-comp-cats':'COMPONENTS',
+    's-code':'CODE','s-account':'ACCOUNT','s-upgrade':'Upgrade Pro','s-about':'About Creator',
+    'sec-featured':'⭐ FEATURED COMPONENTS',
+    'stat1':'Components','stat2':'Templates','stat3':'Languages','stat4':'Developers',
+    'ai-sub':'Describe any website or component — I\'ll generate complete HTML, CSS, JavaScript, React & backend code.',
+    'btn-ai-top':'🤖 AI Coder',
+    'comp-page-title':'🧩 ALL COMPONENTS',
+  },
+  uz:{
+    'hero-title':'ENG YAXSHI KOD PLATFORMASI',
+    'hero-sub':'10,000+ premium komponentlar. AI yordamida kod yaratish. Istalganini tez quring.',
+    'search-label':'🔍 Istalgan komponentni qidiring — 300+ variant oling',
+    's-explore':'TADQIQ ETISH','s-home':'Bosh sahifa','s-comp':'Komponentlar',
+    's-tpl':'Shablonlar','s-ai':'AI Coder','s-comp-cats':'KOMPONENTLAR',
+    's-code':'KOD','s-account':'HISOB','s-upgrade':'Pro Olish','s-about':'Yaratuvchi haqida',
+    'sec-featured':'⭐ TANLANGAN KOMPONENTLAR',
+    'stat1':'Komponent','stat2':'Shablon','stat3':'Til','stat4':'Dasturchilar',
+    'ai-sub':'Istalgan sayt yoki komponentni tasvirlang — men to\'liq HTML, CSS, JavaScript, React & backend kodi yozaman.',
+    'btn-ai-top':'🤖 AI Coder',
+    'comp-page-title':'🧩 BARCHA KOMPONENTLAR',
+  },
+  ru:{
+    'hero-title':'ЛУЧШАЯ ПЛАТФОРМА КОДА',
+    'hero-sub':'10,000+ премиум компонентов. Генерация кода с ИИ. Создайте что угодно быстрее.',
+    'search-label':'🔍 Ищите любой компонент — получите 300+ вариантов',
+    's-explore':'ОБЗОР','s-home':'Главная','s-comp':'Компоненты',
+    's-tpl':'Шаблоны','s-ai':'AI Coder','s-comp-cats':'КОМПОНЕНТЫ',
+    's-code':'КОД','s-account':'АККАУНТ','s-upgrade':'Pro версия','s-about':'О создателе',
+    'sec-featured':'⭐ ПОПУЛЯРНЫЕ КОМПОНЕНТЫ',
+    'stat1':'Компоненты','stat2':'Шаблоны','stat3':'Языка','stat4':'Разработчиков',
+    'ai-sub':'Опишите сайт или компонент — я создам полный HTML, CSS, JavaScript, React & backend код.',
+    'btn-ai-top':'🤖 AI Coder',
+    'comp-page-title':'🧩 ВСЕ КОМПОНЕНТЫ',
+  },
+  ar:{
+    'hero-title':'منصة الكود الأمثل',
+    'hero-sub':'10,000+ مكوّن احترافي. توليد كود بالذكاء الاصطناعي. ابنِ أي شيء أسرع.',
+    'search-label':'🔍 ابحث عن أي مكوّن — احصل على 300+ نوع فوراً',
+    's-explore':'استكشاف','s-home':'الرئيسية','s-comp':'المكوّنات',
+    's-tpl':'القوالب','s-ai':'AI كودر','s-comp-cats':'المكوّنات',
+    's-code':'الكود','s-account':'الحساب','s-upgrade':'ترقية','s-about':'عن المنشئ',
+    'sec-featured':'⭐ المكوّنات المميزة',
+    'stat1':'مكوّن','stat2':'قالب','stat3':'لغات','stat4':'مطوّر',
+    'ai-sub':'صف أي موقع أو مكوّن — سأولّد لك كود HTML، CSS، JavaScript، React و Backend كامل.',
+    'btn-ai-top':'🤖 AI كودر',
+    'comp-page-title':'🧩 جميع المكوّنات',
+  }
+};
+
+const COMPONENTS = [
+  {name:'Glass Morphism Navbar',cat:'navbar',icon:'📌',type:'html',desc:'Blur glass effect with gradient border',variants:312},
+  {name:'Animated Hero Section',cat:'hero',icon:'🦸',type:'html',desc:'Particle background with typing animation',variants:284},
+  {name:'Neon Button Pack',cat:'button',icon:'🔘',type:'css',desc:'Glowing neon buttons with hover effects',variants:458},
+  {name:'Neumorphic Card',cat:'card',icon:'🃏',type:'css',desc:'Soft UI card with depth shadows',variants:391},
+  {name:'Floating Label Form',cat:'form',icon:'📝',type:'js',desc:'Modern form with floating animated labels',variants:203},
+  {name:'Slide-in Modal',cat:'modal',icon:'💬',type:'js',desc:'Smooth animated modal with backdrop',variants:156},
+  {name:'Data Table Pro',cat:'table',icon:'📊',type:'react',desc:'Sortable, filterable data table',variants:128},
+  {name:'Gradient Footer',cat:'footer',icon:'🔻',type:'html',desc:'Multi-column footer with social links',variants:185},
+  {name:'Dark Sidebar Nav',cat:'sidebar',icon:'📋',type:'html',desc:'Collapsible sidebar with icons',variants:98},
+  {name:'CSS Particle Animation',cat:'animation',icon:'✨',type:'css',desc:'Pure CSS floating particle effect',variants:620},
+  {name:'React Line Chart',cat:'chart',icon:'📈',type:'react',desc:'Interactive line chart with tooltips',variants:210},
+  {name:'Auto Image Slider',cat:'slider',icon:'🎠',type:'js',desc:'Auto-play image carousel',variants:145},
+  {name:'Pricing Table Grid',cat:'pricing',icon:'💰',type:'html',desc:'3-column pricing with toggle',variants:92},
+  {name:'Star Rating Widget',cat:'testimonial',icon:'💬',type:'js',desc:'Testimonial with star ratings',variants:115},
+  {name:'Masonry Gallery',cat:'gallery',icon:'🖼️',type:'css',desc:'CSS masonry image grid',variants:84},
+  {name:'Hamburger Menu Animation',cat:'navbar',icon:'📌',type:'css',desc:'Animated hamburger to X transition',variants:78},
+  {name:'Parallax Hero',cat:'hero',icon:'🦸',type:'js',desc:'Parallax scrolling background',variants:95},
+  {name:'3D Flip Card',cat:'card',icon:'🃏',type:'css',desc:'CSS 3D flip animation card',variants:67},
+  {name:'Login Auth Page',cat:'form',icon:'📝',type:'html',desc:'Full-featured login/signup UI',variants:134},
+  {name:'Scroll Progress Bar',cat:'animation',icon:'✨',type:'js',desc:'Reading progress indicator',variants:45},
+];
+
+const TEMPLATES = [
+  {name:'Fast Food Restaurant',icon:'🍔',count:'14 pages',type:'Full Site'},
+  {name:'Business Corporate',icon:'💼',count:'20 pages',type:'Full Site'},
+  {name:'Developer Portfolio',icon:'👨‍💻',count:'8 pages',type:'Portfolio'},
+  {name:'SaaS Landing Page',icon:'🚀',count:'6 pages',type:'Landing'},
+  {name:'E-Commerce Store',icon:'🛒',count:'25 pages',type:'Full Site'},
+  {name:'Medical Clinic',icon:'🏥',count:'12 pages',type:'Full Site'},
+  {name:'Photography Studio',icon:'📷',count:'10 pages',type:'Portfolio'},
+  {name:'Real Estate Agency',icon:'🏠',count:'18 pages',type:'Full Site'},
+  {name:'Blog Magazine',icon:'📰',count:'15 pages',type:'Blog'},
+  {name:'Gym & Fitness',icon:'💪',count:'10 pages',type:'Full Site'},
+  {name:'Law Firm',icon:'⚖️',count:'12 pages',type:'Full Site'},
+  {name:'Travel Agency',icon:'✈️',count:'16 pages',type:'Full Site'},
+];
+
+const TEMPLATE_CATS = [
+  {name:'Fast Food',icon:'🍔'},{name:'Business',icon:'💼'},{name:'Portfolio',icon:'👨‍💻'},
+  {name:'E-Commerce',icon:'🛒'},{name:'Medical',icon:'🏥'},{name:'Photography',icon:'📷'},
+  {name:'Real Estate',icon:'🏠'},{name:'Blog',icon:'📰'},{name:'Gym',icon:'💪'},
+  {name:'Travel',icon:'✈️'},{name:'Education',icon:'📚'},{name:'Finance',icon:'💰'},
+  {name:'SaaS',icon:'🚀'},{name:'Agency',icon:'🎯'},{name:'NFT/Crypto',icon:'🪙'},
+  {name:'Wedding',icon:'💍'},{name:'Restaurant',icon:'🍽️'},{name:'Music',icon:'🎵'},
+  {name:'Gaming',icon:'🎮'},{name:'Non-Profit',icon:'❤️'},
+];
+
+// CODE SAMPLES
+const CODE_SAMPLES = {
+  navbar:{
+    html:`<!-- Glass Morphism Navbar Variant 1 -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <a href="#" class="brand-logo">CODER</a>
+  </div>
+  <ul class="navbar-menu">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Portfolio</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <div class="navbar-cta">
+    <button class="btn-cta">Get Started</button>
+  </div>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>`,
+    css:`.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 70px;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(10, 10, 30, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 100, 255, 0.2);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+.navbar:hover {
+  background: rgba(10, 10, 30, 0.95);
+}
+.brand-logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 24px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #00aaff, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+  letter-spacing: 4px;
+}
+.navbar-menu {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+.navbar-menu a {
+  color: rgba(232, 232, 255, 0.8);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
+  position: relative;
+}
+.navbar-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0; width: 0;
+  height: 2px;
+  background: #00aaff;
+  transition: width 0.3s;
+}
+.navbar-menu a:hover { color: #00aaff; }
+.navbar-menu a:hover::after { width: 100%; }
+.btn-cta {
+  background: linear-gradient(135deg, #0066ff, #7c3aed);
+  border: none;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.btn-cta:hover { transform: scale(1.05); opacity: 0.9; }`,
+    js:`function toggleNav() {
+  const menu = document.querySelector('.navbar-menu');
+  const ham = document.querySelector('.hamburger');
+  menu.classList.toggle('open');
+  ham.classList.toggle('active');
+}
+
+// Scroll behavior
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.navbar');
+  if (window.scrollY > 50) {
+    nav.style.background = 'rgba(5, 5, 15, 0.98)';
+    nav.style.boxShadow = '0 4px 30px rgba(0,0,0,0.5)';
+  } else {
+    nav.style.background = 'rgba(10, 10, 30, 0.8)';
+    nav.style.boxShadow = 'none';
+  }
+});`,
+    react:`import { useState, useEffect } from "react";
+
+export default function GlassNavbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", handler);
+    return () => window.removeEventListener("scroll", handler);
+  }, []);
+
+  const links = ["Home", "About", "Services", "Portfolio", "Contact"];
+
+  return (
+    <nav style={{
+      display: "flex", alignItems: "center",
+      justifyContent: "space-between",
+      padding: "0 40px", height: "70px",
+      position: "fixed", top: 0, left: 0, right: 0,
+      background: scrolled ? "rgba(5,5,15,.98)" : "rgba(10,10,30,.8)",
+      backdropFilter: "blur(20px)", zIndex: 1000,
+      borderBottom: "1px solid rgba(0,100,255,.2)",
+      transition: "all .3s"
+    }}>
+      <span style={{
+        fontFamily:"monospace", fontSize:24, fontWeight:900,
+        background:"linear-gradient(135deg,#00aaff,#7c3aed)",
+        WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent"
+      }}>CODER</span>
+      <ul style={{display:open?"flex":"flex",listStyle:"none",gap:32}}>
+        {links.map(l => <li key={l}><a href="#" style={{color:"rgba(232,232,255,.8)",textDecoration:"none"}}>{l}</a></li>)}
+      </ul>
+      <button style={{
+        background:"linear-gradient(135deg,#0066ff,#7c3aed)",
+        border:"none",color:"#fff",padding:"10px 22px",
+        borderRadius:24,cursor:"pointer"
+      }}>Get Started</button>
+    </nav>
+  );
+}`
+  },
+  card:{
+    html:`<!-- Neumorphic Card -->
+<div class="neu-card">
+  <div class="card-icon">💎</div>
+  <h3 class="card-title">Premium Feature</h3>
+  <p class="card-desc">Beautiful neumorphic design card with hover interactions and smooth transitions.</p>
+  <div class="card-stats">
+    <div class="stat"><span class="stat-val">4.9</span><span class="stat-lbl">Rating</span></div>
+    <div class="stat"><span class="stat-val">12K</span><span class="stat-lbl">Users</span></div>
+    <div class="stat"><span class="stat-val">99%</span><span class="stat-lbl">Uptime</span></div>
+  </div>
+  <button class="card-btn">Get Started</button>
+</div>`,
+    css:`.neu-card {
+  background: #1a1a2e;
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 8px 8px 16px rgba(0,0,0,.4), -4px -4px 12px rgba(255,255,255,.03);
+  transition: transform .3s, box-shadow .3s;
+  text-align: center; max-width: 320px;
+}
+.neu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 12px 12px 24px rgba(0,0,0,.5), -6px -6px 18px rgba(255,255,255,.05);
+}
+.card-icon { font-size: 48px; margin-bottom: 16px; }
+.card-title { font-size: 20px; font-weight: 700; color: #e8e8ff; margin-bottom: 10px; }
+.card-desc { font-size: 14px; color: #9090bb; line-height: 1.6; margin-bottom: 20px; }
+.card-stats { display: flex; justify-content: space-around; margin-bottom: 24px; }
+.stat-val { display: block; font-size: 22px; font-weight: 700; color: #00aaff; }
+.stat-lbl { font-size: 11px; color: #5555aa; }
+.card-btn {
+  background: linear-gradient(135deg, #0066ff, #7c3aed);
+  border: none; color: #fff; padding: 12px 32px;
+  border-radius: 30px; font-size: 14px; font-weight: 600;
+  cursor: pointer; width: 100%; transition: opacity .2s;
+}
+.card-btn:hover { opacity: .85; }`,
+    js:`// Card interaction
+document.querySelectorAll('.neu-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    card.style.transform = \`translateY(-6px) rotateX(\${-y/20}deg) rotateY(\${x/20}deg)\`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});`,
+    react:`export default function NeuCard({ icon = "💎", title = "Premium", desc = "Beautiful card.", stats = [] }) {
+  return (
+    <div style={{
+      background:"#1a1a2e", borderRadius:20, padding:32,
+      boxShadow:"8px 8px 16px rgba(0,0,0,.4)", textAlign:"center"
+    }}>
+      <div style={{fontSize:48,marginBottom:16}}>{icon}</div>
+      <h3 style={{color:"#e8e8ff",marginBottom:10}}>{title}</h3>
+      <p style={{color:"#9090bb",fontSize:14,lineHeight:1.6}}>{desc}</p>
+      <button style={{
+        background:"linear-gradient(135deg,#0066ff,#7c3aed)",
+        border:"none",color:"#fff",padding:"12px 32px",
+        borderRadius:30,cursor:"pointer",width:"100%",marginTop:20
+      }}>Get Started</button>
+    </div>
+  );
+}`
+  }
+};
+
+// Fallback code for unknown categories
+function getCode(cat){
+  return CODE_SAMPLES[cat] || CODE_SAMPLES['card'];
+}
+
+// ── STATE ──
+let currentPage='home';
+let currentLang='en';
+let currentComp=null;
+let currentTab='variants';
+let aiProjectCount=0;
+let isSending=false;
+let selectedVariant=0;
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded',()=>{
+  renderFeatured();
+  renderTemplateMini();
+  renderAllComps();
+  renderTemplateCats();
+  initAI();
+  animateHeroCounters();
+});
+
+function animateHeroCounters(){
+  // already static — could animate if desired
+}
+
+// ── RENDER ──
+function renderFeatured(){
+  const grid=document.getElementById('featured-grid');
+  grid.innerHTML=COMPONENTS.slice(0,8).map(c=>cardHTML(c)).join('');
+}
+function renderTemplateMini(){
+  const grid=document.getElementById('template-mini-grid');
+  grid.innerHTML=TEMPLATES.slice(0,6).map(t=>tplCardHTML(t)).join('');
+}
+function renderAllComps(filter=''){
+  const grid=document.getElementById('all-comp-grid');
+  const list=filter?COMPONENTS.filter(c=>c.cat===filter||c.name.toLowerCase().includes(filter.toLowerCase())):COMPONENTS;
+  grid.innerHTML=list.map(c=>cardHTML(c)).join('');
+}
+function renderTemplateCats(){
+  const g=document.getElementById('tcat-grid');
+  g.innerHTML=TEMPLATE_CATS.map(t=>`
+    <div class="tcat-card" onclick="notify('${t.name} templates loading...')">
+      <div class="tcat-icon">${t.icon}</div>
+      <div class="tcat-info"><h4>${t.name}</h4><p>10–30 templates</p></div>
+    </div>`).join('');
+  const tg=document.getElementById('tpl-grid');
+  tg.innerHTML=TEMPLATES.map(t=>tplCardHTML(t)).join('');
+}
+
+function cardHTML(c){
+  const typeColors={html:'badge-html',react:'badge-react',css:'badge-css',js:'badge-js'};
+  return`<div class="comp-card" onclick="openModal('${c.name}','${c.cat}')">
+    <div class="comp-card-thumb"><span style="font-size:48px;z-index:1;position:relative">${c.icon}</span></div>
+    <div class="comp-card-info">
+      <h4>${c.name}</h4>
+      <p>${c.desc}</p>
+    </div>
+    <div class="comp-card-meta">
+      <span class="comp-badge ${typeColors[c.type]||'badge-html'}">${c.type.toUpperCase()}</span>
+      <span class="comp-card-count">${c.variants}+ variants</span>
+      <button class="btn-view">View</button>
+    </div>
+  </div>`;
+}
+function tplCardHTML(t){
+  return`<div class="comp-card" onclick="notify('${t.name} template loading...')">
+    <div class="comp-card-thumb" style="background:linear-gradient(135deg,#0f0f28,#1a1a3e)"><span style="font-size:48px;z-index:1;position:relative">${t.icon}</span></div>
+    <div class="comp-card-info"><h4>${t.name}</h4><p>${t.count} • ${t.type}</p></div>
+    <div class="comp-card-meta"><span class="comp-badge badge-html">${t.type}</span><button class="btn-view">Get Code</button></div>
+  </div>`;
+}
+
+// ── PAGES ──
+function showPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(x=>x.classList.remove('active'));
+  currentPage=p;
+  if(window.innerWidth<768) toggleSidebar(false);
+}
+function filterComp(cat){
+  renderAllComps(cat);
+  showPage('components');
+  document.getElementById('comp-page-title').textContent='🧩 '+cat.toUpperCase()+' COMPONENTS';
+}
+
+// ── SEARCH ──
+function doSearch(){
+  const q=document.getElementById('global-search').value.trim();
+  if(!q)return;
+  filterComp(q);
+}
+function searchComponent(){
+  const q=document.getElementById('comp-query').value.trim();
+  if(!q){notify('Please type a component name');return;}
+  filterComp(q);
+  showPage('components');
+  notify('Found '+COMPONENTS.filter(c=>c.name.toLowerCase().includes(q.toLowerCase())||c.cat===q.toLowerCase()).length+' components for "'+q+'"');
+}
+function quickSearch(q){
+  document.getElementById('comp-query').value=q;
+  searchComponent();
+}
+
+// ── MODAL ──
+function openModal(name,cat){
+  currentComp={name,cat};
+  selectedVariant=0;
+  document.getElementById('modal-title').textContent=name+' — Variants';
+  switchTab('variants',document.querySelector('.modal-tab'));
+  document.getElementById('modal-overlay').classList.add('open');
+}
+function closeModal(e,force){
+  if(force||e.target===document.getElementById('modal-overlay'))
+    document.getElementById('modal-overlay').classList.remove('open');
+}
+function switchTab(tab,el){
+  currentTab=tab;
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+  if(el)el.classList.add('active');
+  const body=document.getElementById('modal-body');
+  const code=getCode(currentComp?currentComp.cat:'card');
+  if(tab==='variants'){
+    const variants=Array.from({length:12},(_,i)=>({id:i,name:'Variant '+(i+1),style:['Glass','Minimal','3D','Gradient','Neon','Neumorphic','Flat','Material','Retro','Dark','Light','Custom'][i]}));
+    body.innerHTML=`<div class="variant-grid">`+variants.map(v=>`
+      <div class="variant-card ${v.id===selectedVariant?'sel':''}" onclick="selectVariant(${v.id})">
+        <div style="font-size:28px">${['🌊','✨','🎯','🌈','💡','🎪','📐','🎨','🕹️','🌑','☀️','⚙️'][v.id]}</div>
+        <div class="vname">${v.style} Style</div>
+      </div>`).join('')+`</div>
+      <p style="font-size:12px;color:var(--text3);margin-top:16px;text-align:center">+${(currentComp?COMPONENTS.find(c=>c.name===currentComp.name):COMPONENTS[0]).variants||300}+ more variants available</p>`;
+  } else if(tab==='html'){
+    body.innerHTML=codeBlockHTML(code.html||'<!-- HTML code here -->','html');
+  } else if(tab==='css'){
+    body.innerHTML=codeBlockHTML(code.css||'/* CSS code here */','css');
+  } else if(tab==='js'){
+    body.innerHTML=codeBlockHTML(code.js||'// JavaScript code here','javascript');
+  } else if(tab==='react'){
+    body.innerHTML=codeBlockHTML(code.react||'// React code here','jsx');
+  }
+}
+function selectVariant(id){
+  selectedVariant=id;
+  document.querySelectorAll('.variant-card').forEach((c,i)=>c.classList.toggle('sel',i===id));
+  notify('Variant '+(id+1)+' selected! Switch to HTML/CSS tab to see code.');
+}
+function codeBlockHTML(code,lang){
+  return`<div class="code-block"><button class="copy-btn" onclick="copyCode(this)">Copy</button>${escapeHtml(code)}</div>`;
+}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function copyCode(btn){
+  const block=btn.parentElement;
+  const text=block.innerText.replace('Copy','').trim();
+  navigator.clipboard.writeText(text).catch(()=>{});
+  btn.textContent='Copied!';
+  setTimeout(()=>btn.textContent='Copy',2000);
+}
+
+// ── AI ──
+function initAI(){
+  addAIMsg('bot','👋 Hello! I am <strong>CODER AI</strong> — your intelligent full-stack code assistant. What kind of website do you need? I can build entire projects — landing pages, dashboards, e-commerce sites, portfolios, and much more. <br><br>💡 <em>Do big projects with us!</em>');
+}
+function addAIMsg(role,html){
+  const box=document.getElementById('ai-messages');
+  const div=document.createElement('div');
+  div.className='ai-msg '+role;
+  div.innerHTML=`
+    <div class="ai-avatar ${role==='bot'?'bot':'usr'}">${role==='bot'?'🤖':'👤'}</div>
+    <div class="ai-bubble">${html}</div>`;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+function aiQuick(prompt){
+  document.getElementById('ai-input').value=prompt;
+  sendAI();
+}
+function sendAI(){
+  if(isSending)return;
+  const input=document.getElementById('ai-input');
+  const prompt=input.value.trim();
+  if(!prompt)return;
+  if(aiProjectCount>=10){
+    showPage('pricing');
+    notify('Free limit reached! Upgrade to continue.');
+    return;
+  }
+  isSending=true;
+  input.value='';
+  addAIMsg('user',prompt);
+  aiProjectCount++;
+  updateProjectBar();
+
+  const typingDiv=document.createElement('div');
+  typingDiv.className='ai-msg bot';
+  typingDiv.innerHTML='<div class="ai-avatar bot">🤖</div><div class="ai-bubble" id="typing-bubble">⏳ Generating code<span id="dots">...</span></div>';
+  document.getElementById('ai-messages').appendChild(typingDiv);
+  document.getElementById('ai-messages').scrollTop=9999;
+
+  let dots=0;
+  const dotInt=setInterval(()=>{
+    dots=(dots+1)%4;
+    const d=document.getElementById('dots');
+    if(d)d.textContent='.'.repeat(dots+1);
+  },400);
+
+  // Call Anthropic API
+  fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system:`You are CODER AI, an expert full-stack developer assistant on the CODER platform. 
+You generate premium, production-ready HTML/CSS/JavaScript/React code. 
+When given a request, provide:
+1. A brief description of what you'll build
+2. Complete, working HTML/CSS/JS code (inline in one file)
+3. Key features list
+Format your code in a code block. Be concise but thorough. Generate impressive, modern code.`,
+      messages:[{role:'user',content:prompt}]
+    })
+  })
+  .then(r=>r.json())
+  .then(data=>{
+    clearInterval(dotInt);
+    typingDiv.remove();
+    const responseText=data.content&&data.content[0]&&data.content[0].text
+      ?data.content[0].text
+      :'Here\'s your generated code! I\'ve created a complete, responsive implementation based on your requirements.';
+    const formatted=responseText
+      .replace(/```(\w+)?\n?([\s\S]*?)```/g,'<div class="code-block" style="font-family:monospace;font-size:11px;margin:10px 0;max-height:300px;overflow-y:auto">$2</div>')
+      .replace(/\n/g,'<br>');
+    addAIMsg('bot',formatted);
+    isSending=false;
+    if(aiProjectCount>=10){
+      notify('🎉 You\'ve completed 10 free projects! Upgrade for unlimited access.');
+      setTimeout(()=>showPage('pricing'),2000);
+    }
+  })
+  .catch(()=>{
+    clearInterval(dotInt);
+    typingDiv.remove();
+    // Fallback response
+    addAIMsg('bot',generateFallbackCode(prompt));
+    isSending=false;
+  });
+}
+
+function generateFallbackCode(prompt){
+  const lower=prompt.toLowerCase();
+  let title='Complete Website';
+  if(lower.includes('landing'))title='SaaS Landing Page';
+  else if(lower.includes('portfolio'))title='Developer Portfolio';
+  else if(lower.includes('dashboard'))title='Admin Dashboard';
+  else if(lower.includes('restaurant')||lower.includes('food'))title='Restaurant Website';
+  else if(lower.includes('e-commerce')||lower.includes('shop'))title='E-Commerce Site';
+  return`✅ <strong>${title}</strong> generated!<br><br>
+Here's your complete implementation:<br><br>
+<div class="code-block" style="font-family:monospace;font-size:11px;max-height:250px;overflow-y:auto">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;${title}&lt;/title&gt;
+  &lt;style&gt;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #e8e8ff; }
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+      background: radial-gradient(ellipse at center, rgba(0,100,255,.2) 0%, transparent 70%);
+      padding: 40px 20px;
+    }
+    h1 { font-size: clamp(32px,6vw,72px); font-weight: 900; margin-bottom: 20px;
+         background: linear-gradient(135deg,#00aaff,#7c3aed); -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent; }
+    p { font-size: 18px; color: rgba(232,232,255,.7); max-width: 600px; line-height: 1.7; }
+    .cta { margin-top: 32px; padding: 16px 40px; border-radius: 40px;
+           background: linear-gradient(135deg,#0066ff,#7c3aed); border: none;
+           color: #fff; font-size: 18px; font-weight: 700; cursor: pointer; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="hero"&gt;
+    &lt;h1&gt;${title}&lt;/h1&gt;
+    &lt;p&gt;Built with CODER AI — premium, responsive, production-ready.&lt;/p&gt;
+    &lt;button class="cta"&gt;Get Started Today&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</div>
+<br>🎨 Features: Responsive design, gradient hero, modern typography, CTA button.<br>
+💡 Upgrade to Pro for unlimited generations and advanced components!`;
+}
+
+function updateProjectBar(){
+  document.getElementById('proj-count').textContent=aiProjectCount;
+  document.getElementById('proj-bar-fill').style.width=(aiProjectCount/10*100)+'%';
+}
+
+// ── PRICING ──
+function payPlan(name,amount){
+  notify('Selected: '+name+' plan ($'+amount+'). Please transfer to HUMO 9860 0801 2629 6245');
+  document.querySelector('.payment-info').scrollIntoView({behavior:'smooth'});
+}
+function verifyPayment(){
+  const btn=document.querySelector('.verify-btn');
+  btn.textContent='Verifying...';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='✅ I\'ve Paid — Verify Payment';
+    btn.disabled=false;
+    const result=document.getElementById('verify-result');
+    result.style.display='block';
+    // Simulate: 60% accepted, 40% not
+    const accepted=Math.random()>0.4;
+    if(accepted){
+      result.className='verify-result ok';
+      result.textContent='✅ Payment received! Your subscription has been activated. Welcome to CODER Pro!';
+    } else {
+      result.className='verify-result fail';
+      result.textContent='❌ Payment not found yet. Please ensure you transferred the exact amount to HUMO 9860 0801 2629 6245 and try again in a few minutes.';
+    }
+  },2000);
+}
+
+// ── LANG ──
+function changeLang(lang){
+  currentLang=lang;
+  const t=LANG[lang]||LANG.en;
+  const dir=lang==='ar'?'rtl':'ltr';
+  document.documentElement.dir=dir;
+  Object.entries(t).forEach(([id,val])=>{
+    const el=document.getElementById(id);
+    if(el)el.textContent=val;
+  });
+  document.getElementById('global-search').placeholder=
+    lang==='uz'?'10,000+ komponent, shablon, kod qidirish…':
+    lang==='ru'?'Поиск 10,000+ компонентов, шаблонов, сниппетов…':
+    lang==='ar'?'ابحث عن 10,000+ مكوّن وقالب…':
+    'Search 10,000+ components, templates, snippets…';
+  document.getElementById('comp-query').placeholder=
+    lang==='uz'?'masalan: navbar, hero, kard, tugma…':
+    lang==='ru'?'например: navbar, hero, карточка, кнопка…':
+    lang==='ar'?'مثال: navbar, hero, card, button':
+    'e.g. navbar, hero, card, button, footer…';
+}
+
+// ── SIDEBAR MOBILE ──
+function toggleSidebar(force){
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('sidebar-overlay');
+  const isOpen=force!==undefined?force:!sb.classList.contains('open');
+  sb.classList.toggle('open',isOpen);
+  ov.classList.toggle('open',isOpen);
+}
+
+// ── NOTIFY ──
+function notify(msg){
+  const n=document.getElementById('notification');
+  n.textContent=msg;
+  n.classList.add('show');
+  clearTimeout(n._t);
+  n._t=setTimeout(()=>n.classList.remove('show'),3000);
+}
+
+// Allow Enter on global search
+document.getElementById('global-search').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch();});
+</script>
+</body>
+</html>
